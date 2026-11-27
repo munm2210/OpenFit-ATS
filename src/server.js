@@ -42,7 +42,8 @@ export function createApp({database=':memory:',retention=7,allowRemote=false,all
     const localHost=/^(?:127\.0\.0\.1|localhost)(?::\d{1,5})?$/.test(host);
     if(!localHost && host!==publicHost) return json(res,403,{error:'This host is not configured.'});
     const origin=req.headers.origin;
-    if(req.headers['sec-fetch-site']==='cross-site' || (origin && origin!==(allowedOrigin ?? 'http://'+host))) return json(res,403,{error:'This origin is not allowed.'});
+    const localOrigin=localHost && origin==='http://'+host;
+    if(req.headers['sec-fetch-site']==='cross-site' || (origin && origin!==allowedOrigin && !localOrigin)) return json(res,403,{error:'This origin is not allowed.'});
     const path=req.url.split('?')[0];
     const method=req.method;
     const asset=assets.get(path);
