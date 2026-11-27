@@ -6,8 +6,10 @@ import {analyze,profiles} from './scoring.js';
 import {extractResume} from './documents.js';
 import {extractJob} from './jobs.js';
 import {openDatabase} from './database.js';
+import {optimize} from './optimization.js';
+import {resumeDocx} from './resume-export.js';
 
-const assets=new Map(Object.entries({'/':['index.html','text/html'],'/app.js':['app.js','text/javascript'],'/style.css':['style.css','text/css']})
+const assets=new Map(Object.entries({'/':['index.html','text/html'],'/app.js':['app.js','text/javascript'],'/tailor.js':['tailor.js','text/javascript'],'/style.css':['style.css','text/css']})
   .map(([path,[file,type]])=>[path,[readFileSync(new URL('../public/'+file,import.meta.url)),type]]));
 function json(res,status,data) {
   res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});
@@ -72,10 +74,18 @@ export function createApp({database=':memory:',retention=7,allowRemote=false,all
         const mime=(req.headers['content-type']??'').split(';')[0];
         return json(res,200,await extractResume(await body(req,4_000_000),name,mime));
       }
-      if(!['/api/job','/api/analyze'].includes(path)) return json(res,404,{error:'Route not found.'});
+      if(!['/api/job','/api/analyze','/api/optimize','/api/resume/docx'].includes(path)) return json(res,404,{error:'Route not found.'});
       if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??'')) return json(res,415,{error:'Use application/json.'});
       const data=JSON.parse(await body(req,800_000));
       if(!data || typeof data!=='object' || Array.isArray(data)) throw new RangeError('Provide a JSON object.');
+      if(path==='/api/resume/docx'){
+        if(!validText(data.resume)) throw new RangeError('Enter 20 to 60,000 characters of resume text.');
+        const document=resumeDocx(data.resume);
+        const parsed=await extractResume(document.bytes,'resume.docx',document.media);
+        if(parsed.text!==data.resume.replace(/\r\n/g,'\n').trim()) throw new RangeError('DOCX text validation failed. Remove unsupported control characters and retry.');
+        res.writeHead(200,{'Content-Type':document.media,'Content-Disposition':'attachment; filename="tailored-resume.docx"'});
+        return res.end(document.bytes);
+      }
       if(path==='/api/job'){
         if(!allowRemote) return json(res,403,{error:'URL import is disabled. Paste the job description.'});
         if(typeof data.url!=='string'||data.url.length>2048) throw new RangeError('Enter a valid job URL.');
@@ -84,6 +94,7 @@ export function createApp({database=':memory:',retention=7,allowRemote=false,all
       }
       if(!validText(data.resume)||!validText(data.job)) throw new RangeError('Enter 20 to 60,000 characters for both the resume and job description.');
       if(data.weights && (typeof data.weights!=='object' || Array.isArray(data.weights))) throw new RangeError('Provide a weight object.');
+      if(path==='/api/optimize') return json(res,200,optimize(data.resume,data.job,data));
       const report=analyze(data.resume,data.job,{profile:data.profile,weights:data.weights,thresholds:data.thresholds});
       const title=typeof data.title==='string'&&data.title.trim()?data.title.trim().slice(0,120):'Untitled assessment';
       const id=data.save===true?db.save(title,report):null;

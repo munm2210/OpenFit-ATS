@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenFit ATS</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<title>OpenFit ATS</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><script defer src="/tailor.js"></script></head>
 <body>
 <header><a class="brand" href="/"><span class="mark" aria-hidden="true">O</span> OpenFit <span>ATS</span></a>
 <nav aria-label="Page"><a href="#analysis">Analysis</a><a href="#history">History</a><button type="button" id="theme" aria-pressed="false">Dark mode</button></nav></header>
@@ -23,6 +23,29 @@
 <section id="results" hidden aria-labelledby="result-title">
 <div class="result-head"><h2 id="result-title" tabindex="-1">Assessment</h2><div class="export"><button id="print">Print / PDF</button><button data-format="html">HTML</button><button data-format="csv">CSV</button><button data-format="json">JSON</button></div></div>
 <div id="report"></div></section>
+<section id="tailoring" class="panel tailoring" aria-labelledby="tailor-title">
+<h2 id="tailor-title">Tailor your resume</h2>
+<p>Reorder relevant bullets, align equivalent terms, and include achievements you left out.</p>
+<label for="career-evidence">Additional career evidence</label>
+<textarea id="career-evidence" maxlength="12000" rows="4" placeholder="One factual accomplishment per line, in your own words"></textarea>
+<label><input id="confirm-evidence" type="checkbox"> I confirm that the added statements describe my own experience.</label>
+<div class="actions"><button id="remember-evidence">Remember in this browser</button><button id="forget-evidence">Clear remembered evidence</button></div>
+<label for="fit-target">Internal fit target</label>
+<select id="fit-target"><option>80</option><option>85</option><option selected>90</option><option>95</option><option value="maximum">Best available</option></select>
+<button class="primary" id="tailor-run">Generate tailored resume</button>
+<p id="tailor-status" role="status"></p>
+<div id="tailor-output" hidden>
+<div id="tailor-summary"></div>
+<label for="tailor-draft">Tailored resume draft</label>
+<textarea id="tailor-draft" maxlength="60000" rows="14"></textarea>
+<div class="actions">
+<button id="draft-score">Score edited draft</button><button id="restore-draft">Restore generated draft</button>
+<button data-resume-format="docx">Download DOCX</button><button data-resume-format="txt">TXT</button>
+<button data-resume-format="html">HTML</button><button data-resume-format="md">Markdown</button>
+<button data-resume-format="json">JSON</button><button id="draft-print">Print / PDF</button>
+</div><div id="tailor-details"></div></div>
+</section>
 <section class="panel" id="history"><div class="result-head"><h2>Assessment history</h2><div><button id="compare">Compare selected</button> <button id="clear">Delete all</button></div></div><p id="history-info" class="subtle"></p><div id="history-list"></div><div id="comparison"></div></section>
-</main><footer>OpenFit ATS � An independent resume alignment estimate. Employer screening outcomes may differ.</footer>
+</main><footer>OpenFit ATS · An independent resume alignment estimate. Employer screening outcomes may differ.</footer>
+<article id="resume-print" hidden aria-hidden="true"><pre></pre></article>
 </body></html>

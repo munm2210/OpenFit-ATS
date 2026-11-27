@@ -46,9 +46,18 @@ Copy `.env.example` to `.env` to override settings. Keep the service bound to lo
 | LISTEN_HOST | 127.0.0.1 | Network interface |
 | PUBLIC_ORIGIN | unset | Explicit same-origin host for container or trusted reverse proxy |
 | DATABASE_PATH | data/openfit.sqlite | Local SQLite database path |
-| RETENTION_DAYS | 7 | Saved report retention, 1-365 days |
+| RETENTION_DAYS | 7 | Saved report retention, 1–365 days |
 | ENABLE_URL_IMPORT | 1 | Set to 0 to disable outbound job lookups |
 
 Saved reports contain evidence excerpts and job requirements. Raw document uploads are processed without an application-created temporary file. Browser downloads, printouts and backups are outside the application's history deletion controls. The app has no account authentication. Keep it on a trusted machine.
 
 See [Architecture and API](docs/architecture.md), [Security](SECURITY.md), [Execution status](docs/status.md), and the [MIT license](LICENSE).
+### Tailor a resume
+
+1. Supply your original resume and target job description. Choose a scoring profile and an optional fit target.
+2. Under **Tailor your resume**, optionally enter one factual accomplishment per line and confirm it. Use **Remember in this browser** only on a device you trust. **Clear remembered evidence** removes that copy.
+3. Select **Generate tailored resume**. Review the baseline, draft score, mandatory gaps, rewrite audit, and optimization rounds. Missing evidence is shown as a question to investigate.
+4. Edit or restore the draft and rescore it as needed. Export as DOCX, TXT, HTML, Markdown, JSON, or use the dedicated resume **Print / PDF** action. DOCX output is reparsed and its text compared before it is downloaded.
+
+The optimizer preserves role chronology, reorders existing bullet groups, expands selected equivalent terms, and tests the impact of up to 20 confirmed achievements. It uses the same evaluator and weights throughout. The best score shown is specific to the supported transformations and available evidence. An internal score cannot establish that an employer will accept the resume. Optional AI providers, OCR, richer templates, persistent application tracking, and multi-user storage are future work.
+

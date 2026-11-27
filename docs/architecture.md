@@ -26,3 +26,11 @@ Write requests require `X-OpenFit-Request: 1` and are limited to the configured 
 | DELETE /api/history | Deletes all assessments |
 
 The runtime uses standard Node modules plus SQLite. This keeps the core install usable without the npm registry and removes third-party npm packages from the release. Poppler or Python with pypdf handles PDF text in a bounded child process. URL import reevaluates the public HTTPS address and path-specific robots rules at every redirect.
+Resume tailoring is available through the same same-origin JSON API as scoring.
+
+| Endpoint | Request | Result |
+| --- | --- | --- |
+| POST /api/optimize | Resume and job text, optional score config and target, optional evidence and confirmation | Original and optimized scores, draft, evidence audit, gaps and accepted rounds |
+| POST /api/resume/docx | Resume text | Single-column DOCX after a text round-trip check |
+
+The optimization module proposes bounded changes. The existing scoring module evaluates each candidate against the same job and weights. User-confirmed statements remain attributable to the user. Browser storage for additional evidence is opt-in, and the optimization request does not create a database record.

@@ -137,6 +137,14 @@ test('HTTP handlers serve dashboard, process text, persist explicitly and delete
   assert.equal((await upload.json()).text,resume);
   assert.equal((await (await post('analyze',{resume,job})).json()).id,null);
   const saved=await (await post('analyze',{resume,job,save:true,title:'Sample'})).json();
+  const draft=await (await post('optimize',{resume,job,target:90})).json();
+  assert.equal(draft.baseline.overall,saved.report.overall);
+  assert.ok(draft.report.overall>=draft.baseline.overall);
+  assert.equal((await post('optimize',{resume,job,evidence:'Deployed a test service.'})).status,400);
+  const word=await post('resume/docx',{resume:draft.resume});
+  assert.equal(word.status,200);
+  assert.equal(word.headers.get('content-disposition'),'attachment; filename="tailored-resume.docx"');
+  assert.equal(Buffer.from(await word.arrayBuffer()).readUInt32LE(0),0x04034b50);
   assert.equal(saved.report.mandatory,1);
   assert.equal((await (await fetch(base+'/api/history')).json()).length,1);
   assert.equal((await fetch(base+'/api/history/'+saved.id,{method:'DELETE',headers})).status,200);
