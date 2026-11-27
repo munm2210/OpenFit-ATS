@@ -45,9 +45,12 @@ export function createApp({database=':memory:',retention=7,allowRemote=false,all
     if(!localHost && host!==publicHost) return json(res,403,{error:'This host is not configured.'});
     const origin=req.headers.origin;
     const localOrigin=localHost && origin==='http://'+host;
-    if(req.headers['sec-fetch-site']==='cross-site' || (origin && origin!==allowedOrigin && !localOrigin)) return json(res,403,{error:'This origin is not allowed.'});
     const path=req.url.split('?')[0];
     const method=req.method;
+    const landingPage=method==='GET' && path==='/' && !origin &&
+      req.headers['sec-fetch-mode']==='navigate' && req.headers['sec-fetch-dest']==='document';
+    if((req.headers['sec-fetch-site']==='cross-site' && !landingPage) ||
+       (origin && origin!==allowedOrigin && !localOrigin)) return json(res,403,{error:'This origin is not allowed.'});
     const asset=assets.get(path);
     if(asset && method==='GET') {res.writeHead(200,{'Content-Type':asset[1]+'; charset=utf-8'}); return res.end(asset[0]);}
     if(method==='GET' && path==='/api/health') return json(res,200,{status:'ok'});

@@ -130,6 +130,10 @@ test('HTTP handlers serve dashboard, process text, persist explicitly and delete
   const page=await fetch('/');
   assert.match(await page.text(),/See how your resume fits/);
   assert.match(page.headers.get('content-security-policy'),/object-src 'none'/);
+  const navigation={'sec-fetch-site':'cross-site','sec-fetch-mode':'navigate','sec-fetch-dest':'document'};
+  assert.equal((await fetch('/',{headers:navigation})).status,200);
+  assert.equal((await fetch('/api/history',{headers:navigation})).status,403);
+  assert.equal((await post('analyze',{resume,job},navigation)).status,403);
   assert.equal((await post('analyze',{resume,job},{origin:'https://example.com'})).status,403);
   assert.equal((await post('job',{url:'https://example.com'})).status,403);
   assert.equal((await post('analyze',null)).status,400);
