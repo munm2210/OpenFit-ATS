@@ -3,6 +3,7 @@
   "build": {"dockerfile": "../Dockerfile", "context": ".."},
   "remoteUser": "node",
   "forwardPorts": [3000],
-  "portsAttributes": {"3000": {"label": "OpenFit ATS", "onAutoForward": "notify", "visibility": "private"}},
-  "postCreateCommand": "npm ci && npm run setup"
+  "portsAttributes": {"3000": {"label": "OpenFit ATS", "onAutoForward": "openBrowser", "visibility": "private"}},
+  "postCreateCommand": "npm ci && npm run setup",
+  "postStartCommand": "mkdir -p data && (nohup env PORT=3000 node --env-file-if-exists=.env src/server.js > data/codespaces.log 2>&1 < /dev/null &)"
 }

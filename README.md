@@ -20,7 +20,7 @@ With Docker available, run `docker compose up --build` and open the same address
 
 ## How to use it
 
-To run in GitHub Codespaces, open the repository and select **Code → Codespaces → Create codespace**. In the Codespaces terminal, run `npm start`. In the **Ports** tab, open the forwarded address for port 3000 and keep its visibility **Private**. This gives the single-user backend a GitHub-authenticated browser address. Code is published separately from any data entered in the app.
+To run without installing anything on your computer, [open OpenFit in GitHub Codespaces](https://codespaces.new/munm2210/OpenFit-ATS?quickstart=1). Create or resume a codespace and wait for OpenFit to start automatically. If the dashboard does not open by itself, select **Ports** and open **OpenFit ATS** on port 3000. Keep its visibility **Private**. If you created a codespace before automatic startup was added, create a new one from `main` to use the updated configuration.
 
 1. Paste resume text or upload a DOCX, TXT or text-based PDF. Check the editable extraction for reading order and missing sections.
 2. Paste the job description or import a permitted public HTTPS posting. Review imported content before scoring. The importer checks up to three redirects. Access-controlled and JavaScript-rendered postings may require manual entry.
@@ -46,7 +46,7 @@ Copy `.env.example` to `.env` to override settings. Keep the service bound to lo
 | LISTEN_HOST | 127.0.0.1 | Network interface |
 | PUBLIC_ORIGIN | unset | Explicit same-origin host for container or trusted reverse proxy |
 | DATABASE_PATH | data/openfit.sqlite | Local SQLite database path |
-| RETENTION_DAYS | 7 | Saved report retention, 1–365 days |
+| RETENTION_DAYS | 7 | Saved report retention, 1-365 days |
 | ENABLE_URL_IMPORT | 1 | Set to 0 to disable outbound job lookups |
 
 Saved reports contain evidence excerpts and job requirements. Raw document uploads are processed without an application-created temporary file. Browser downloads, printouts and backups are outside the application's history deletion controls. The app has no account authentication. Keep it on a trusted machine.
