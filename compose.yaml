@@ -1,0 +1,9 @@
+services:
+  openfit:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - openfit-data:/app/data
+volumes:
+  openfit-data:

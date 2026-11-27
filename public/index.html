@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenFit ATS</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header><a class="brand" href="/"><span class="mark" aria-hidden="true">O</span> OpenFit <span>ATS</span></a>
+<nav aria-label="Page"><a href="#analysis">Analysis</a><a href="#history">History</a><button type="button" id="theme" aria-pressed="false">Dark mode</button></nav></header>
+<main>
+<section class="intro"><p class="eyebrow">RESUME WORKSPACE</p><h1>See how your resume fits.</h1><p>Compare your experience with a job description and see the evidence behind each match.</p></section>
+<form id="analysis">
+<div class="columns">
+<section class="panel"><h2>Resume</h2><label for="file">Upload PDF, DOCX or TXT</label><input id="file" type="file" accept=".txt,.docx,.pdf"><p class="subtle" id="file-note">4 MB limit. You can also paste your resume.</p>
+<label for="resume">Resume text</label><textarea id="resume" minlength="20" maxlength="60000" required placeholder="Paste or review extracted resume text"></textarea></section>
+<section class="panel"><h2>Job description</h2><label for="url">Public job posting URL</label><div class="inline"><input id="url" type="text" inputmode="url" maxlength="2048" placeholder="https://careers.example.com/job"><button type="button" id="import">Import</button></div><p class="subtle" id="url-note">If a posting cannot be imported, paste it below.</p>
+<label for="job">Job description text</label><textarea id="job" minlength="20" maxlength="60000" required placeholder="Paste responsibilities and qualifications"></textarea></section>
+</div>
+<div class="panel settings"><div class="columns"><div><label for="title">Assessment name</label><input id="title" maxlength="120" placeholder="e.g. Director of Product"></div><div><label for="profile">Scoring profile</label><select id="profile"></select></div></div>
+<details><summary>Customize scoring</summary><div id="weights" class="weights"></div><label for="thresholds">Classification thresholds, highest first</label><input id="thresholds" value="90, 80, 70, 60, 40"></details>
+<div class="actions"><label class="check"><input id="save" type="checkbox"> Save to local history, including evidence excerpts</label>
+<div><button type="button" id="demo">Load example</button> <button type="submit" class="primary" id="submit">Analyze fit</button></div></div></div>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="results" hidden aria-labelledby="result-title">
+<div class="result-head"><h2 id="result-title" tabindex="-1">Assessment</h2><div class="export"><button id="print">Print / PDF</button><button data-format="html">HTML</button><button data-format="csv">CSV</button><button data-format="json">JSON</button></div></div>
+<div id="report"></div></section>
+<section class="panel" id="history"><div class="result-head"><h2>Assessment history</h2><div><button id="compare">Compare selected</button> <button id="clear">Delete all</button></div></div><p id="history-info" class="subtle"></p><div id="history-list"></div><div id="comparison"></div></section>
+</main><footer>OpenFit ATS · An independent resume alignment estimate. Employer screening outcomes may differ.</footer>
+</body></html>

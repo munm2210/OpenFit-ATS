@@ -1,0 +1,8 @@
+{
+  "name": "OpenFit ATS",
+  "build": {"dockerfile": "../Dockerfile", "context": ".."},
+  "remoteUser": "node",
+  "forwardPorts": [3000],
+  "portsAttributes": {"3000": {"label": "OpenFit ATS", "onAutoForward": "notify", "visibility": "private"}},
+  "postCreateCommand": "npm ci && npm run setup"
+}
