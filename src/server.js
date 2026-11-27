@@ -26,6 +26,7 @@ async function body(req,limit) {
 }
 function validText(value,min=20) {return typeof value==='string' && value.trim().length>=min && value.length<=60_000;}
 export function createApp({database=':memory:',retention=7,allowRemote=false,allowedOrigin}={}) {
+  const publicHost=allowedOrigin ? new URL(allowedOrigin).host : null;
   if(!Number.isInteger(retention)||retention<1||retention>365) throw new Error('RETENTION_DAYS must be 1 to 365.');
   const db=openDatabase(database,retention);
   const cleanup=setInterval(()=>db.cleanup(),3_600_000).unref();
@@ -38,7 +39,8 @@ export function createApp({database=':memory:',retention=7,allowRemote=false,all
     res.setHeader('Referrer-Policy','no-referrer');
     res.setHeader('Cache-Control','no-store');
     const host=req.headers.host ?? '';
-    if(!(allowedOrigin ? host===new URL(allowedOrigin).host : /^(?:127\.0\.0\.1|localhost)(?::\d{1,5})?$/.test(host))) return json(res,403,{error:'This host is not configured.'});
+    const localHost=/^(?:127\.0\.0\.1|localhost)(?::\d{1,5})?$/.test(host);
+    if(!localHost && host!==publicHost) return json(res,403,{error:'This host is not configured.'});
     const origin=req.headers.origin;
     if(req.headers['sec-fetch-site']==='cross-site' || (origin && origin!==(allowedOrigin ?? 'http://'+host))) return json(res,403,{error:'This origin is not allowed.'});
     const path=req.url.split('?')[0];
